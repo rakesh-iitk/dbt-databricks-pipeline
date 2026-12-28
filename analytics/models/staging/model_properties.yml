@@ -29,7 +29,17 @@ models:
       - name: job_posted_at
         description: Raw relative posted time ('10 hours ago'), kept unparsed - search_date carries the time axis; parsing it is a supporter exercise.
       - name: job_salary
-        description: Raw salary text, unparsed for now.
+        description: Raw salary text as scraped (e.g. '$90K–$120K a year'); parsed into the salary_* columns.
+      - name: salary_min
+        description: Lower bound of the salary range, in the posting's currency and pay period; K/M/B suffixes expanded.
+      - name: salary_max
+        description: Upper bound of the salary range; equals salary_min when the posting gives a single value.
+      - name: salary_avg
+        description: Midpoint of salary_min and salary_max.
+      - name: salary_period
+        description: Pay period read from the end of the text - year, month, week, day or hour.
+      - name: salary_currency
+        description: Currency marker from the start of the text (e.g. $, ₹, ZAR); defaults to USD when a salary has no marker. Null when there is no salary.
       - name: has_health_insurance
         description: Posting lists Health insurance among its extensions.
       - name: has_dental_insurance
